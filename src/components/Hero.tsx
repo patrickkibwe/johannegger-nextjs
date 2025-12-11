@@ -1,71 +1,56 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Image */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage:
-            "url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920&q=80')",
-        }}
-      />
-
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0F1E2E]/70 via-[#1E3A5F]/50 to-[#0F1E2E]/80" />
+    <section className="relative h-screen min-h-[600px] flex items-center">
+      {/* Background */}
+      <div className="absolute inset-0">
+        <Image
+          src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920&q=80"
+          alt="Alpes suisses"
+          fill
+          priority
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-black/40" />
+      </div>
 
       {/* Content */}
-      <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
-        <span className="inline-block font-[family-name:var(--font-montserrat)] text-xs font-bold text-[#C45C26] uppercase tracking-[4px] mb-6 animate-fade-in-up">
-          Guide de haute montagne UIAGM
-        </span>
-
-        <h1 className="font-[family-name:var(--font-montserrat)] text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 animate-fade-in-up delay-100">
-          L&apos;aventure vous attend
-          <br />
-          <span className="text-[#C45C26]">au sommet</span>
-        </h1>
-
-        <p className="font-[family-name:var(--font-source-sans)] text-lg md:text-xl text-white/85 font-light max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-in-up delay-200">
-          Découvrez les Alpes suisses avec un guide professionnel certifié.
-          Alpinisme, ski de randonnée et expériences uniques en haute montagne.
-        </p>
-
-        <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up delay-300">
-          <Link
-            href="/activites-estivales"
-            className="inline-flex items-center justify-center gap-2 font-[family-name:var(--font-montserrat)] text-sm font-semibold text-white uppercase tracking-wider px-8 py-4 bg-[#C45C26] rounded-lg hover:bg-[#9C4221] transition-all duration-300 shadow-lg shadow-[#C45C26]/30 hover:shadow-xl hover:shadow-[#C45C26]/40 hover:-translate-y-0.5"
-          >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3l14 9-14 9V3z" />
-            </svg>
-            Découvrir les activités
-          </Link>
-          <Link
-            href="/contact"
-            className="inline-flex items-center justify-center gap-2 font-[family-name:var(--font-montserrat)] text-sm font-semibold text-white uppercase tracking-wider px-8 py-4 border-2 border-white/50 rounded-lg hover:bg-white hover:text-[#1E3A5F] transition-all duration-300 hover:-translate-y-0.5"
-          >
-            Me contacter
-          </Link>
+      <div className="relative z-10 max-w-6xl mx-auto px-6 w-full">
+        <div className="max-w-2xl">
+          <p className="text-white/70 text-sm tracking-widest uppercase mb-4">
+            Guide de montagne UIAGM
+          </p>
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold text-white mb-6 leading-tight">
+            Vivez l&apos;expérience
+            <br />
+            de la haute montagne
+          </h1>
+          <p className="text-white/80 text-lg mb-8 max-w-lg">
+            Alpinisme, ski de randonnée et aventures guidées dans les Alpes suisses.
+            Plus de 15 ans d&apos;expérience à votre service.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4">
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center px-6 py-3 bg-white text-neutral-900 font-medium rounded hover:bg-neutral-100 transition-colors"
+            >
+              Réserver une sortie
+            </Link>
+            <Link
+              href="/activites-estivales"
+              className="inline-flex items-center justify-center px-6 py-3 border border-white/50 text-white font-medium rounded hover:bg-white/10 transition-colors"
+            >
+              Découvrir les activités
+            </Link>
+          </div>
         </div>
       </div>
 
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
-        <svg
-          className="w-6 h-6 text-white/60"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M19 14l-7 7m0 0l-7-7m7 7V3"
-          />
-        </svg>
+      {/* Scroll indicator */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
+        <div className="w-px h-16 bg-white/30" />
       </div>
     </section>
   );

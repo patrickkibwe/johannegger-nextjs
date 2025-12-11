@@ -3,115 +3,82 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 
+const navLinks = [
+  { href: "/", label: "Accueil" },
+  { href: "/activites-estivales", label: "Été" },
+  { href: "/activites-hivernales", label: "Hiver" },
+  { href: "/tarifs", label: "Tarifs" },
+  { href: "/contact", label: "Contact" },
+];
+
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navLinks = [
-    { href: "/", label: "Accueil" },
-    { href: "/activites-estivales", label: "Été" },
-    { href: "/activites-hivernales", label: "Hiver" },
-    { href: "/tarifs", label: "Tarifs" },
-  ];
-
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-[#0F1E2E]/95 backdrop-blur-md shadow-lg py-3"
-          : "bg-transparent py-5"
+        isScrolled ? "bg-white shadow-sm py-4" : "bg-transparent py-6"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-5 md:px-10 flex items-center justify-between">
-        {/* Logo */}
-        <Link
-          href="/"
-          className="flex items-center gap-2 text-white no-underline"
-        >
-          <span className="font-[family-name:var(--font-montserrat)] text-xl md:text-2xl font-bold">
-            Johann <span className="text-[#C45C26]">Egger</span>
+      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
+        <Link href="/" className="text-xl font-semibold tracking-tight">
+          <span className={isScrolled ? "text-neutral-900" : "text-white"}>
+            Johann Egger
           </span>
         </Link>
 
-        {/* Desktop Navigation */}
+        {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="font-[family-name:var(--font-montserrat)] text-[13px] font-semibold text-white uppercase tracking-wider hover:text-[#C45C26] transition-colors duration-300"
+              className={`text-sm font-medium transition-colors ${
+                isScrolled
+                  ? "text-neutral-600 hover:text-neutral-900"
+                  : "text-white/80 hover:text-white"
+              }`}
             >
               {link.label}
             </Link>
           ))}
-          <Link
-            href="/contact"
-            className="font-[family-name:var(--font-montserrat)] text-[13px] font-semibold text-white uppercase tracking-wider px-6 py-3 border-2 border-[#C45C26] rounded-md hover:bg-[#C45C26] transition-all duration-300"
-          >
-            Contact
-          </Link>
         </nav>
 
         {/* Mobile Menu Button */}
         <button
-          className="md:hidden text-white p-2"
+          className="md:hidden p-2"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           aria-label="Menu"
         >
-          <svg
-            className="w-6 h-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            {isMobileMenuOpen ? (
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M6 18L18 6M6 6l12 12"
-              />
-            ) : (
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            )}
-          </svg>
+          <div className="w-5 h-4 flex flex-col justify-between">
+            <span className={`block h-0.5 transition-all ${isScrolled ? "bg-neutral-900" : "bg-white"} ${isMobileMenuOpen ? "rotate-45 translate-y-1.5" : ""}`} />
+            <span className={`block h-0.5 transition-all ${isScrolled ? "bg-neutral-900" : "bg-white"} ${isMobileMenuOpen ? "opacity-0" : ""}`} />
+            <span className={`block h-0.5 transition-all ${isScrolled ? "bg-neutral-900" : "bg-white"} ${isMobileMenuOpen ? "-rotate-45 -translate-y-1.5" : ""}`} />
+          </div>
         </button>
       </div>
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-[#0F1E2E]/98 backdrop-blur-md">
-          <nav className="flex flex-col items-center py-6 gap-4">
+        <div className="md:hidden absolute top-full left-0 right-0 bg-white border-t border-neutral-100 shadow-lg">
+          <nav className="flex flex-col py-4">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="font-[family-name:var(--font-montserrat)] text-base font-semibold text-white uppercase tracking-wider hover:text-[#C45C26] transition-colors duration-300"
+                className="px-6 py-3 text-neutral-600 hover:text-neutral-900 hover:bg-neutral-50"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 {link.label}
               </Link>
             ))}
-            <Link
-              href="/contact"
-              className="font-[family-name:var(--font-montserrat)] text-base font-semibold text-white uppercase tracking-wider px-8 py-3 border-2 border-[#C45C26] rounded-md hover:bg-[#C45C26] transition-all duration-300 mt-2"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Contact
-            </Link>
           </nav>
         </div>
       )}
